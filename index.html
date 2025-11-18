@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KebaByte - Official Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🌯 KebaByte</div>
+            <ul class="nav-menu">
+                <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+                <li><a href="#" data-page="order" class="nav-link">Pesan Sekarang</a></li>
+                <li><a href="#" data-page="list" class="nav-link">List Pesanan</a></li>
+                <li><a href="#" data-page="help" class="nav-link">Help</a></li>
+                <li><a href="#" data-page="admin" class="nav-link">Admin</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        <!-- HOME PAGE -->
+        <section class="page active" id="home-page">
+            <div class="home-hero" id="homeHero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Selamat Datang di KebaByte</h1>
+                    <p class="hero-subtitle">Official Website by Kelompok 5 PKWU A</p>
+                    <p class="hero-desc">Silahkan melihat menu dibawah dan ke halaman Pesan Sekarang untuk memesan</p>
+                </div>
+            </div>
+
+            <div class="content-wrapper">
+                <div class="address-section">
+                    <h3>📍 Lokasi Kami</h3>
+                    <p>SMAK Frateran Surabaya</p>
+                </div>
+
+                <div class="menu-preview-section">
+                    <h2 class="section-title">Menu Kami</h2>
+                    <div class="menu-grid" id="homeMenuGrid">
+                        <div class="loading">Memuat menu...</div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h2 class="section-title">⭐ Review Pelanggan</h2>
+                    <div class="review-marquee">
+                        <div class="review-track" id="reviewTrack">
+                            <div class="loading">Memuat review...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDER PAGE -->
+        <section class="page" id="order-page">
+            <div class="content-wrapper">
+                <h1 class="page-title">🛒 Pesan Sekarang</h1>
+                
+                <div class="menu-order-grid" id="orderMenuGrid">
+                    <div class="loading">Memuat menu...</div>
+                </div>
+
+                <div class="cart-section" id="cartSection" style="display:none;">
+                    <h2>🛍️ Keranjang Belanja</h2>
+                    <div class="cart-items" id="cartItems"></div>
+                    <div class="cart-total">
+                        <strong>Total:</strong> <span id="cartTotal">Rp 0</span>
+                    </div>
+                </div>
+
+                <form class="order-form" id="orderForm">
+                    <h2>📝 Detail Pesanan</h2>
+                    
+                    <div class="form-group">
+                        <label>Nama Pembeli</label>
+                        <input type="text" id="buyerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alamat/Kelas</label>
+                        <input type="text" id="buyerAddress" value="SMAK Frateran Surabaya" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Catatan/Request</label>
+                        <textarea id="orderNotes" rows="3" placeholder="Opsional"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Kirim Pesanan</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- LIST PAGE -->
+        <section class="page" id="list-page">
+            <div class="content-wrapper">
+                <h1 class="page-title">📜 List Pesanan</h1>
+                <div class="order-list" id="orderList">
+                    <div class="loading">Memuat pesanan...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HELP PAGE -->
+        <section class="page" id="help-page">
+            <div class="content-wrapper">
+                <h1 class="page-title">📞 Contact Us</h1>
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="contact-icon">📱</div>
+                        <h3>WhatsApp</h3>
+                        <a href="https://wa.me/6282331993331" target="_blank">+62 823 3199 3331</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📷</div>
+                        <h3>Instagram</h3>
+                        <a href="https://instagram.com/kebabyte" target="_blank">@kebabyte</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN PAGE -->
+        <section class="page" id="admin-page">
+            <div class="content-wrapper">	
+                <div class="admin-login" id="adminLogin">
+                    <h1 class="page-title">🔐 Admin Console</h1>
+                    <div class="login-form">
+                        <input type="password" id="adminPassword" placeholder="Masukkan password admin">
+                        <button class="btn-submit" id="adminLoginBtn">Login</button>
+                        <p class="error-msg" id="loginError" style="display:none;">Password salah!</p>
+                    </div>
+                </div>
+
+                <div class="admin-dashboard" id="adminDashboard" style="display:none;">
+                    <h1 class="page-title">🔧 Admin Dashboard</h1>
+                    <button class="btn-logout" id="adminLogout">Logout</button>
+
+                    <div class="admin-tabs">
+                        <button class="tab-btn active" data-tab="orders">Pesanan</button>
+                        <button class="tab-btn" data-tab="menu">Menu</button>
+                        <button class="tab-btn" data-tab="background">Background</button>
+                        <button class="tab-btn" data-tab="stats">Statistik</button>
+                        <button class="tab-btn" data-tab="reviews">Review</button>
+                    </div>
+
+                    <div class="admin-content">
+                        <!-- ORDERS TAB -->
+                        <div class="tab-content active" id="tab-orders">
+                            <div class="tab-header">
+                                <h2>📦 Kelola Pesanan</h2>
+                                <button class="btn-danger" id="clearOrders">Clear History</button>
+                            </div>
+                            <div class="admin-order-list" id="adminOrderList">
+                                <div class="loading">Memuat pesanan...</div>
+                            </div>
+                        </div>
+
+                        <!-- MENU TAB -->
+                        <div class="tab-content" id="tab-menu">
+                            <div class="tab-header">
+                                <h2>🍽️ Kelola Menu</h2>
+                                <button class="btn-primary" id="addMenuBtn">+ Tambah Menu</button>
+                            </div>
+                            
+                            <div class="menu-form" id="menuForm" style="display:none;">
+                                <h3 id="menuFormTitle">Tambah Menu Baru</h3>
+                                <div class="form-group">
+                                    <label>Nama Menu</label>
+                                    <input type="text" id="menuName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Harga (Rp)</label>
+                                    <input type="number" id="menuPrice" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Deskripsi</label>
+                                    <textarea id="menuDesc" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Upload Gambar</label>
+                                    <input type="file" id="menuImage" accept="image/*">
+                                    <img id="menuImagePreview" class="image-preview" style="display:none;">
+                                </div>
+                                <div class="form-actions">
+                                    <button class="btn-submit" id="saveMenuBtn">Simpan</button>
+                                    <button class="btn-cancel" id="cancelMenuBtn">Batal</button>
+                                </div>
+                            </div>
+
+                            <div class="admin-menu-list" id="adminMenuList">
+                                <div class="loading">Memuat menu...</div>
+                            </div>
+                        </div>
+
+                        <!-- BACKGROUND TAB -->
+                        <div class="tab-content" id="tab-background">
+                            <h2>🖼️ Ubah Background Home</h2>
+                            <div class="form-group">
+                                <label>Upload Gambar Background</label>
+                                <input type="file" id="bgImage" accept="image/*">
+                                <img id="bgImagePreview" class="image-preview" style="display:none;">
+                            </div>
+                            <button class="btn-submit" id="saveBgBtn">Simpan Background</button>
+                        </div>
+
+                        <!-- STATS TAB -->
+                        <div class="tab-content" id="tab-stats">
+                            <h2>📊 Statistik Penjualan</h2>
+                            <div class="stats-container">
+                                <div class="pie-chart" id="pieChart"></div>
+                                <div class="stats-legend" id="statsLegend"></div>
+                            </div>
+                        </div>
+
+                        <!-- REVIEWS TAB -->
+                        <div class="tab-content" id="tab-reviews">
+                            <h2>⭐ Kelola Review</h2>
+                            <div class="admin-review-list" id="adminReviewList">
+                                <div class="loading">Memuat review...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FIREBASE SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+        
+        const firebaseConfig = {
+  apiKey: "AIzaSyCwPHe2Gqni40d8l4hTpvRPhl9ybsOsF-k",
+  authDomain: "kebabyte-terbaru.firebaseapp.com",
+  projectId: "kebabyte-terbaru",
+  storageBucket: "kebabyte-terbaru.firebasestorage.app",
+  messagingSenderId: "117264903138",
+  appId: "1:117264903138:web:46fa0cb42a2cf0801f27bb",
+  measurementId: "G-FF4SKGZE9P"
+};
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        window.firebaseApp = app;
+        window.db = db;
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
